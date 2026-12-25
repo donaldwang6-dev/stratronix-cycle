@@ -1,0 +1,25 @@
+STRATRONIX CYCLE — 站点图片来源与授权
+https://cycle.stratronix.ai/
+
+授权口径：全部取自 Openverse（openverse.org）检索结果中的 **CC0（CC Zero，公有领域贡献）** 与
+**Public Domain Mark（公有领域标记）** 作品 —— 可自由商用、免署名、无衍生作品的相同方式共享限制。
+未使用任何 CC-BY / CC-BY-SA / 非商业限制 / 需署名的条目。
+
+检索接口：https://api.openverse.org/v1/images/  （license=cc0,pdm）
+
+| 站点文件 | 原始文件 | 标题 | 作者 | 授权 | 来源 | 用途 |
+| --- | --- | --- | --- | --- | --- | --- |
+| images/hero.jpg | gravel_8.jpg | Mountain Biking at McCoy Flats | BLMUtah | pdm | https://www.flickr.com/photos/76340031@N02/33421401745 | 首页 / 产品页 Hero 全幅图 |
+| images/band.jpg | gravel_1.jpg | POV shot cyclist's hands handlebars | - | cc0 | https://www.rawpixel.com/image/3282470/free-photo-image-trail-sports-activities-forest | 首页全幅图片带 |
+| images/trail.jpg | gravel_2.jpg | View from the Rim, Flaming | U.S. Forest Service (source) | cc0 | https://www.rawpixel.com/image/4035127/photo-image-nature-mountain-water | 产品页 / 工具页全幅图片带 |
+| images/who-brand.jpg | city_5.jpg | Bicycle Bike | Alisa Anton | cc0 | https://stocksnap.io/photo/bicycle-bike-Y2KCFMGHD1 | 品牌方 / 城市骑行 |
+| images/who-dealer.jpg | dealer_19.jpg | PAINT IT | Johann Kuester | pdm | https://www.flickr.com/photos/135057501@N05/28172517313 | 经销商 / 车店陈列 |
+| images/who-parts.jpg | parts_21.jpg | Bicycle Chain | bunkaryudo | pdm | https://www.flickr.com/photos/132377151@N04/18541078364 | 零件供应商 / 传动特写 |
+| images/city.jpg | cargo_40.jpg | cargo bike dad | Green Lane Project | cc0 | https://www.flickr.com/photos/77166166@N05/27564674060 | 车店 / 城市配送 |
+| images/who-shop.jpg | workshop_13.jpg | March 16th, 2014 - Bicycle repair man | karenblakeman | cc0 | https://www.flickr.com/photos/11569642@N00/13192369153 | 车店 / 维修台 |
+| images/day.jpg | race_30.jpg | Stetina-bike-race-Bloomington-Indiana-oct-1976 | RickDikeman | cc0 | https://commons.wikimedia.org/w/index.php?curid=50373143 | 产品页 Hero / 老周的一天 |
+
+站内自有素材（不涉及外部授权）：images/logo-pink.png、images/logo-white.png、
+images/sta100-1.jpg、images/sta100-3.jpg、media/cycle.mp4、media/cycle-teaser.mp4、media/cycle-cover.jpg。
+
+生成时间：2026-12-25

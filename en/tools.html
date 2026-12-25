@@ -19,26 +19,6 @@
 <link rel="icon" href="/favicon-512.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
-<style>
-.tool-panel{background:var(--card);border-radius:var(--radius);padding:34px;box-shadow:var(--shadow)}
-.calc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
-.calc-tabs button{border:1px solid var(--line);background:var(--soft);border-radius:999px;
-  padding:8px 18px;font-size:14px;font-weight:600;cursor:pointer;color:var(--sub);transition:.15s}
-.calc-tabs button.on{background:var(--pink);border-color:var(--pink);color:#fff}
-.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.field{display:flex;flex-direction:column;gap:7px}
-.field label{font-size:13px;color:var(--sub);font-weight:600}
-.field input,.field select{border:1px solid var(--line);border-radius:10px;padding:11px 13px;
-  font-size:15px;font-family:inherit;background:var(--card);color:var(--ink);width:100%}
-.field input:focus,.field select:focus{outline:2px solid var(--pink-soft);border-color:var(--pink)}
-.out{margin-top:24px;background:var(--pink-soft);border-radius:var(--radius-sm);padding:22px 26px}
-.out h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin-bottom:14px}
-.out-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
-.out-item .v{font-size:25px;font-weight:700;letter-spacing:-.01em}
-.out-item .k{font-size:13px;color:var(--sub);margin-top:3px}
-.note-box{margin-top:18px;font-size:13.5px;color:var(--sub);background:var(--soft);
-  border-radius:10px;padding:14px 16px}
-</style>
 </head>
 <body>
 
@@ -58,14 +38,22 @@
   </div>
 </nav>
 
-<header class="hero" style="padding-bottom:20px">
+<header class="hero" style="min-height:min(64vh,640px)">
+  <div class="hero-media">
+    <img src="/images/trail.jpg" alt="Mountain road with a distant rider" fetchpriority="high">
+  </div>
+  <div class="hero-scrim"></div>
   <div class="wrap">
     <div class="eyebrow">AI tools</div>
-    <h1>Try the tools <em>before you buy the machine</em></h1>
+    <h1>Try the tools first, <em>then decide on the machine</em></h1>
     <p class="lede">
-      A lot of the working day in this industry is spent looking things up and doing arithmetic.
-      Start by handing those to a tool — nothing to install, no account, straight in the browser.
+      A lot of time in this industry goes into looking things up and doing the arithmetic.
+      These go to the tools first — nothing to install, no account, just calculate in the browser.
     </p>
+    <div class="cta">
+      <a class="btn btn-pink btn-lg" href="#converter">Open the converter</a>
+      <a class="btn btn-line-light btn-lg" href="/en/cycle">See STA-100 Cycle</a>
+    </div>
   </div>
 </header>
 
@@ -269,26 +257,32 @@
 
 <footer>
   <div class="wrap">
-    <div class="f-grid">
-      <div class="f-about">
-        <img src="/images/logo-pink.png" alt="STRATRONIX" style="height:24px">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="/images/logo-pink.png" alt="STRATRONIX">
         <p>STRATRONIX TECHNOLOGY (SHENZHEN) COMPANY, LIMITED — a Shenzhen AI hardware company building the STA-100 personal AI office assistant.</p>
         <p style="margin-top:10px"><a href="mailto:info@stratronix.ai">info@stratronix.ai</a> · +86-755-23086689</p>
       </div>
-      <div><h4>Product</h4><ul>
-        <li><a href="/en/cycle">STA-100 Cycle</a></li>
-        <li><a href="/en/tools">AI tools</a></li>
-        <li><a href="https://store.stratronix.ai/products/sta-100-paa-standard">Official store</a></li></ul></div>
-      <div><h4>More</h4><ul>
-        <li><a href="https://www.stratronix.ai/">Main site</a></li>
-        <li><a href="https://community.stratronix.ai/">Community &amp; support</a></li>
-        <li><a href="https://www.stratronix.ai/en/openclaw">The OpenClaw runtime</a></li></ul></div>
-      <div><h4>Support</h4><ul>
-        <li><a href="mailto:sales@stratronix.ai">Sales</a></li>
-        <li><a href="mailto:info@stratronix.ai">Support</a></li>
-        <li><a href="/tools">中文</a></li></ul></div>
+      <div class="foot-col">
+        <h5>Product</h5>
+        <a href="/en/cycle">STA-100 Cycle</a>
+        <a href="/en/tools">AI tools</a>
+        <a href="https://store.stratronix.ai/products/sta-100-paa-standard">Official store</a>
+      </div>
+      <div class="foot-col">
+        <h5>More</h5>
+        <a href="https://www.stratronix.ai/">Main site</a>
+        <a href="https://community.stratronix.ai/">Community &amp; support</a>
+        <a href="https://www.stratronix.ai/en/openclaw">The OpenClaw runtime</a>
+      </div>
+      <div class="foot-col">
+        <h5>Support</h5>
+        <a href="mailto:sales@stratronix.ai">Sales</a>
+        <a href="mailto:info@stratronix.ai">Support</a>
+        <a href="/tools">中文</a>
+      </div>
     </div>
-    <div class="f-bottom">
+    <div class="foot-bottom">
       <span>© 2026 STRATRONIX. All rights reserved.</span>
       <span>Model inference runs in the cloud on your own API key, paid directly to your provider. Your data stays on the device.</span>
     </div>

@@ -19,30 +19,6 @@
 <link rel="icon" href="/favicon-512.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
-<style>
-.tool-panel{background:var(--card);border-radius:var(--radius);padding:34px;box-shadow:var(--shadow)}
-.calc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
-.calc-tabs button{border:1px solid var(--line);background:var(--soft);border-radius:999px;
-  padding:8px 18px;font-size:14px;font-weight:600;cursor:pointer;color:var(--sub);transition:.15s}
-.calc-tabs button.on{background:var(--pink);border-color:var(--pink);color:#fff}
-.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.field{display:flex;flex-direction:column;gap:7px}
-.field label{font-size:13px;color:var(--sub);font-weight:600}
-.field input,.field select{border:1px solid var(--line);border-radius:10px;padding:11px 13px;
-  font-size:15px;font-family:inherit;background:var(--card);color:var(--ink);width:100%}
-.field input:focus,.field select:focus{outline:2px solid var(--pink-soft);border-color:var(--pink)}
-.out{margin-top:24px;background:var(--pink-soft);border-radius:var(--radius-sm);padding:22px 26px}
-.out h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin-bottom:14px}
-.out-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
-.out-item .v{font-size:25px;font-weight:700;letter-spacing:-.01em}
-.out-item .k{font-size:13px;color:var(--sub);margin-top:3px}
-.note-box{margin-top:18px;font-size:13.5px;color:var(--sub);background:var(--soft);
-  border-radius:10px;padding:14px 16px}
-.swap{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
-@media(max-width:640px){.swap{grid-template-columns:1fr}}
-.swap button{border:1px solid var(--line);background:var(--card);border-radius:10px;
-  width:40px;height:40px;cursor:pointer;font-size:16px;color:var(--sub)}
-</style>
 </head>
 <body>
 
@@ -68,7 +44,11 @@
   </div>
 </nav>
 
-<header class="hero" style="padding-bottom:20px">
+<header class="hero" style="min-height:min(64vh,640px)">
+  <div class="hero-media">
+    <img src="/images/trail.jpg" alt="山间公路与远处的骑手" fetchpriority="high">
+  </div>
+  <div class="hero-scrim"></div>
   <div class="wrap">
     <div class="eyebrow">AI 工具</div>
     <h1>先用工具，<em>再决定要不要买机器</em></h1>
@@ -76,6 +56,10 @@
       骑行行业里大量时间花在查表和算账上。这几件先交给工具 ——
       装软件、注册都不用，在浏览器里直接算。
     </p>
+    <div class="cta">
+      <a class="btn btn-pink btn-lg" href="#converter">打开换算器</a>
+      <a class="btn btn-line-light btn-lg" href="/cycle">看 STA-100 Cycle</a>
+    </div>
   </div>
 </header>
 
@@ -276,38 +260,32 @@
 
 <footer>
   <div class="wrap">
-    <div class="f-grid">
-      <div class="f-about">
-        <img src="/images/logo-pink.png" alt="STRATRONIX" style="height:24px">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="/images/logo-pink.png" alt="STRATRONIX">
         <p>STRATRONIX TECHNOLOGY (SHENZHEN) COMPANY, LIMITED —— 深圳的 AI 硬件公司，做 STA-100 个人 AI 办公助手。</p>
         <p style="margin-top:10px"><a href="mailto:info@stratronix.ai">info@stratronix.ai</a> · +86-755-23086689</p>
       </div>
-      <div>
-        <h4>产品</h4>
-        <ul>
-          <li><a href="/cycle">STA-100 Cycle</a></li>
-          <li><a href="/tools">AI 工具</a></li>
-          <li><a href="https://store.stratronix.ai/products/sta-100-paa-standard">官方商城</a></li>
-        </ul>
+      <div class="foot-col">
+        <h5>产品</h5>
+        <a href="/cycle">STA-100 Cycle</a>
+        <a href="/tools">AI 工具</a>
+        <a href="https://store.stratronix.ai/products/sta-100-paa-standard">官方商城</a>
       </div>
-      <div>
-        <h4>更多</h4>
-        <ul>
-          <li><a href="https://www.stratronix.ai/">主站</a></li>
-          <li><a href="https://community.stratronix.ai/">社区与支持</a></li>
-          <li><a href="https://www.stratronix.ai/en/openclaw">OpenClaw 运行时</a></li>
-        </ul>
+      <div class="foot-col">
+        <h5>更多</h5>
+        <a href="https://www.stratronix.ai/">主站</a>
+        <a href="https://community.stratronix.ai/">社区与支持</a>
+        <a href="https://www.stratronix.ai/en/openclaw">OpenClaw 运行时</a>
       </div>
-      <div>
-        <h4>支持</h4>
-        <ul>
-          <li><a href="mailto:sales@stratronix.ai">销售咨询</a></li>
-          <li><a href="mailto:info@stratronix.ai">售后与支持</a></li>
-          <li><a href="/en/tools">English</a></li>
-        </ul>
+      <div class="foot-col">
+        <h5>支持</h5>
+        <a href="mailto:sales@stratronix.ai">销售咨询</a>
+        <a href="mailto:info@stratronix.ai">售后与支持</a>
+        <a href="/en/tools">English</a>
       </div>
     </div>
-    <div class="f-bottom">
+    <div class="foot-bottom">
       <span>© 2026 STRATRONIX. All rights reserved.</span>
       <span>模型推理在云端，使用你自己的 API Key，费用由模型厂商直接收取。数据留在设备本地。</span>
     </div>

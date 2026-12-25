@@ -20,16 +20,14 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <style>
-.day{display:grid;gap:14px;max-width:860px}
-.day-item{display:grid;grid-template-columns:92px 1fr;gap:22px;align-items:start;
-  background:var(--card);border-radius:var(--radius-sm);padding:20px 24px;box-shadow:var(--shadow)}
-.day-item .t{font-size:13px;font-weight:700;color:var(--pink);letter-spacing:.04em;padding-top:2px}
-.day-item h4{font-size:17px}
-.day-item p{color:var(--sub);font-size:14.5px;margin-top:6px}
+.day{display:grid;gap:12px;max-width:920px}
+.day-item{display:grid;grid-template-columns:96px 1fr;gap:22px;align-items:start;
+  background:var(--ink-2);border-radius:var(--radius-sm);padding:20px 24px;border:1px solid #2A323B}
+.day-item .t{font-size:13px;font-weight:800;color:var(--pink);letter-spacing:.04em;padding-top:2px}
+.day-item h4{font-size:17px;font-weight:700;color:#fff}
+.day-item p{color:var(--ink-sub);font-size:14.5px;margin-top:6px}
 @media(max-width:620px){.day-item{grid-template-columns:1fr;gap:8px}}
-.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-.who .card h3{font-size:17px}
-.who .card p{font-size:14.5px}
+.who-photo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
 </style>
 </head>
 <body>
@@ -50,7 +48,12 @@
   </div>
 </nav>
 
-<header class="hero" style="padding-bottom:10px">
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-media">
+    <img src="/images/day.jpg" alt="Riders in a road race" fetchpriority="high">
+  </div>
+  <div class="hero-scrim"></div>
   <div class="wrap">
     <div class="eyebrow">STA-100 Cycle</div>
     <h1>The AI workbench for<br><em>bicycle-industry operators</em></h1>
@@ -60,40 +63,78 @@
     </p>
     <div class="cta">
       <a class="btn btn-pink btn-lg" href="https://store.stratronix.ai/products/sta-100-paa-standard">Buy it — $399</a>
-      <a class="btn btn-line btn-lg" href="mailto:sales@stratronix.ai?subject=STA-100%20Cycle%20volume%20pricing">Bulk &amp; reseller pricing</a>
+      <a class="btn btn-line-light btn-lg" href="mailto:sales@stratronix.ai?subject=STA-100%20Cycle%20volume%20pricing">Bulk &amp; reseller pricing</a>
     </div>
     <p class="hero-note">One-time hardware purchase, no subscription · 2-year hardware warranty · Worldwide shipping</p>
   </div>
 </header>
 
-<section style="padding-top:34px">
+<div class="hero-stats">
+  <div class="wrap">
+    <div class="hero-stats-in">
+      <div><div class="v">8 core</div><div class="k">ARM Cortex processor</div></div>
+      <div><div class="v">4GB</div><div class="k">DDR4 memory · 32GB storage</div></div>
+      <div><div class="v">15W</div><div class="k">Power draw · always on</div></div>
+      <div><div class="v">2 yr</div><div class="k">Hardware warranty · lifetime updates</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 谁在用 ================= -->
+<section>
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">Who it is for</div>
       <h2>The person carrying the whole business chain</h2>
+      <p>Quotations, orders, paperwork and customer relationships all resting on one person — usually selling from Shenzhen into Europe.</p>
     </div>
-    <div class="who">
-      <div class="card">
-        <h3>Brands &amp; factories</h3>
-        <p>The people who talk to the customers, chase the orders and build the quotation sheets themselves. Records, orders, payment terms and trade-show leads all in one head.</p>
+    <div class="who-photo">
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="shot" style="border-radius:0;box-shadow:none;aspect-ratio:16/10">
+          <img src="/images/who-brand.jpg" alt="City bicycle on a European street" loading="lazy">
+        </div>
+        <div style="padding:26px 28px 30px">
+          <span class="tag">Brands &amp; factories</span>
+          <h3>They talk to the customers themselves</h3>
+          <p>The people who talk to the customers, chase the orders and build the quotation sheets themselves. Records, orders, payment terms and trade-show leads all in one head.</p>
+        </div>
       </div>
-      <div class="card">
-        <h3>Distributors &amp; agencies</h3>
-        <p>Dozens of SKUs, customers in several countries, a few trade shows a year — and every quotation means three systems and a stack of spreadsheets.</p>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="shot" style="border-radius:0;box-shadow:none;aspect-ratio:16/10">
+          <img src="/images/who-dealer.jpg" alt="Bicycle on display inside a bike shop" loading="lazy">
+        </div>
+        <div style="padding:26px 28px 30px">
+          <span class="tag">Distributors &amp; agencies</span>
+          <h3>Dozens of SKUs, several countries</h3>
+          <p>Dozens of SKUs, customers in several countries, a few trade shows a year — and every quotation means three systems and a stack of spreadsheets.</p>
+        </div>
       </div>
-      <div class="card">
-        <h3>Component suppliers</h3>
-        <p>Drivetrains, wheelsets, frames, suspension. The customer asks about lead time, certification and MOQ — you have the answers, scattered across email and chat.</p>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="shot" style="border-radius:0;box-shadow:none;aspect-ratio:16/10">
+          <img src="/images/who-parts.jpg" alt="Macro detail of a bicycle drivetrain" loading="lazy">
+        </div>
+        <div style="padding:26px 28px 30px">
+          <span class="tag">Component suppliers</span>
+          <h3>Drivetrains, wheelsets, frames, suspension</h3>
+          <p>The customer asks about lead time, certification and MOQ — you have the answers, scattered across email and chat.</p>
+        </div>
       </div>
-      <div class="card">
-        <h3>Shops &amp; retail</h3>
-        <p>Build configuration, sizing advice, service records, repair tickets. On a busy day, dozens of customers before lunch.</p>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="shot" style="border-radius:0;box-shadow:none;aspect-ratio:16/10">
+          <img src="/images/who-shop.jpg" alt="Bicycle on a repair stand with mechanics working" loading="lazy">
+        </div>
+        <div style="padding:26px 28px 30px">
+          <span class="tag">Shops &amp; retail</span>
+          <h3>Builds, sizing advice, repair tickets</h3>
+          <p>Build configuration, sizing advice, service records, repair tickets. On a busy day, dozens of customers before lunch.</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<!-- ================= 老周的一天 ================= -->
+<section class="dark">
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">One ordinary day</div>
@@ -114,7 +155,7 @@
       <div class="day-item">
         <div class="t">09:00</div>
         <div><h4>Ask it the moment you remember</h4>
-          <p>"What did we quote this customer last time?" — it pulls your own customer records and answers. No window switching, no chasing a colleague.</p></div>
+          <p>“What did we quote this customer last time?” — it pulls your own customer records and answers. No window switching, no chasing a colleague.</p></div>
       </div>
       <div class="day-item">
         <div class="t">10:30</div>
@@ -150,32 +191,28 @@
   </div>
 </section>
 
-<section>
+<!-- ================= 硬件 ================= -->
+<section class="prod">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Hardware</div>
-      <h2>STA-100 Workie</h2>
-      <p>OpenClaw comes pre-installed. Switch it on and it works.</p>
-    </div>
-    <div class="product">
-      <div class="product-shot">
+    <div class="prod-grid">
+      <div class="prod-shot">
         <img src="/images/sta100-3.jpg" alt="STA-100 Workie" loading="lazy">
       </div>
       <div>
-        <table class="spec">
-          <tr><th>Processor</th><td>8-core ARM Cortex</td></tr>
-          <tr><th>Memory</th><td>4GB DDR4</td></tr>
-          <tr><th>Storage</th><td>32GB (microSD expandable to 512GB)</td></tr>
-          <tr><th>Network</th><td>Gigabit Ethernet + WiFi 6</td></tr>
-          <tr><th>System</th><td>OpenClaw pre-installed</td></tr>
-          <tr><th>Power</th><td>about 15W</td></tr>
-          <tr><th>Connects through</th><td>WhatsApp · Telegram · WeChat · Feishu · Slack · Discord · Teams</td></tr>
-          <tr><th>Warranty</th><td>2-year hardware warranty, lifetime software updates</td></tr>
-        </table>
-        <div class="price">
-          <span class="big">$399</span>
-          <span class="note">USD · €399 Europe · ¥1,999 China</span>
-        </div>
+        <div class="eyebrow">Hardware</div>
+        <h2>STA-100 Workie</h2>
+        <p class="lead">OpenClaw comes pre-installed. Switch it on and it works.</p>
+        <dl class="specs">
+          <div class="row"><dt>Processor</dt><dd>8-core ARM Cortex</dd></div>
+          <div class="row"><dt>Memory</dt><dd>4GB DDR4</dd></div>
+          <div class="row"><dt>Storage</dt><dd>32GB (microSD expandable to 512GB)</dd></div>
+          <div class="row"><dt>Network</dt><dd>Gigabit Ethernet + WiFi 6</dd></div>
+          <div class="row"><dt>System</dt><dd>OpenClaw pre-installed</dd></div>
+          <div class="row"><dt>Power</dt><dd>about 15W</dd></div>
+          <div class="row"><dt>Connects through</dt><dd>WhatsApp · Telegram · WeChat · Feishu · Slack · Discord · Teams</dd></div>
+          <div class="row"><dt>Warranty</dt><dd>2-year hardware warranty, lifetime software updates</dd></div>
+        </dl>
+        <div class="price">$399 <small>USD · €399 Europe · ¥1,999 China</small></div>
         <p style="color:var(--sub);font-size:14px;margin-top:12px">
           A one-time purchase with no subscription. Cloud model usage is not included and not marked up —
           bring your own API key and pay your provider directly.
@@ -189,25 +226,39 @@
   </div>
 </section>
 
-<section style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<!-- ================= 全幅图片带 ================= -->
+<section class="band">
+  <img src="/images/trail.jpg" alt="Mountain road with a distant rider" loading="lazy">
+  <div class="wrap">
+    <div class="eyebrow">Not a toy</div>
+    <h2>The judgement stays yours,<br>the chores stop taking your day</h2>
+    <p>Explaining twenty years of hard-won judgement is the hard part — and that is what it needs, not programming ability.</p>
+    <div class="cta">
+      <a class="btn btn-white btn-lg" href="/en#faq">See the FAQ</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 数据在哪 ================= -->
+<section class="dark">
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">Where the data goes</div>
       <h2>Your records stay on your device</h2>
     </div>
-    <div class="facts">
-      <div class="fact">
-        <div class="k">On the device</div>
+    <div class="grid g3">
+      <div class="card">
+        <span class="tag">On the device</span>
         <h3>Files, memory, knowledge base</h3>
         <p>Customer records, orders, quotations, contracts and catalogue are stored locally. The agent runtime runs there too, 24/7.</p>
       </div>
-      <div class="fact">
-        <div class="k">In the cloud</div>
+      <div class="card">
+        <span class="tag">In the cloud</span>
         <h3>Model inference only</h3>
         <p>Inference runs on your own API key with the provider you chose, and your provider bills you directly. We do not bundle it and we do not mark it up.</p>
       </div>
-      <div class="fact">
-        <div class="k">Us</div>
+      <div class="card">
+        <span class="tag">Us</span>
         <h3>We do not collect, view or train</h3>
         <p>STRATRONIX does not collect your data, does not view it, does not train on it and does not back it up.</p>
       </div>
@@ -215,41 +266,46 @@
   </div>
 </section>
 
-<section>
+<!-- ================= CTA ================= -->
+<section class="cta-band">
   <div class="wrap">
-    <div class="cta-band">
-      <h2>Tell us which two tasks eat your day</h2>
-      <p>Quotations, customer records, order paperwork — whichever one costs you the most time, we configure STA-100 Cycle around that first.</p>
-      <div class="row">
-        <a class="btn btn-white btn-lg" href="mailto:sales@stratronix.ai?subject=STA-100%20Cycle%20enquiry">Talk to sales</a>
-        <a class="btn btn-ghost btn-lg" href="https://store.stratronix.ai/products/sta-100-paa-standard">Buy it now</a>
-      </div>
+    <h2>Tell us which two tasks eat your day</h2>
+    <p>Quotations, customer records, order paperwork — whichever one costs you the most time, we configure STA-100 Cycle around that first.</p>
+    <div class="cta">
+      <a class="btn btn-white btn-lg" href="mailto:sales@stratronix.ai?subject=STA-100%20Cycle%20enquiry">Talk to sales</a>
+      <a class="btn btn-line-light btn-lg" href="https://store.stratronix.ai/products/sta-100-paa-standard">Buy it now</a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div class="f-grid">
-      <div class="f-about">
-        <img src="/images/logo-pink.png" alt="STRATRONIX" style="height:24px">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="/images/logo-pink.png" alt="STRATRONIX">
         <p>STRATRONIX TECHNOLOGY (SHENZHEN) COMPANY, LIMITED — a Shenzhen AI hardware company building the STA-100 personal AI office assistant.</p>
         <p style="margin-top:10px"><a href="mailto:info@stratronix.ai">info@stratronix.ai</a> · +86-755-23086689</p>
       </div>
-      <div><h4>Product</h4><ul>
-        <li><a href="/en/cycle">STA-100 Cycle</a></li>
-        <li><a href="/en/tools">AI tools</a></li>
-        <li><a href="https://store.stratronix.ai/products/sta-100-paa-standard">Official store</a></li></ul></div>
-      <div><h4>More</h4><ul>
-        <li><a href="https://www.stratronix.ai/">Main site</a></li>
-        <li><a href="https://community.stratronix.ai/">Community &amp; support</a></li>
-        <li><a href="https://www.stratronix.ai/en/openclaw">The OpenClaw runtime</a></li></ul></div>
-      <div><h4>Support</h4><ul>
-        <li><a href="mailto:sales@stratronix.ai">Sales</a></li>
-        <li><a href="mailto:info@stratronix.ai">Support</a></li>
-        <li><a href="/cycle">中文</a></li></ul></div>
+      <div class="foot-col">
+        <h5>Product</h5>
+        <a href="/en/cycle">STA-100 Cycle</a>
+        <a href="/en/tools">AI tools</a>
+        <a href="https://store.stratronix.ai/products/sta-100-paa-standard">Official store</a>
+      </div>
+      <div class="foot-col">
+        <h5>More</h5>
+        <a href="https://www.stratronix.ai/">Main site</a>
+        <a href="https://community.stratronix.ai/">Community &amp; support</a>
+        <a href="https://www.stratronix.ai/en/openclaw">The OpenClaw runtime</a>
+      </div>
+      <div class="foot-col">
+        <h5>Support</h5>
+        <a href="mailto:sales@stratronix.ai">Sales</a>
+        <a href="mailto:info@stratronix.ai">Support</a>
+        <a href="/cycle">中文</a>
+      </div>
     </div>
-    <div class="f-bottom">
+    <div class="foot-bottom">
       <span>© 2026 STRATRONIX. All rights reserved.</span>
       <span>Model inference runs in the cloud on your own API key, paid directly to your provider. Your data stays on the device.</span>
     </div>

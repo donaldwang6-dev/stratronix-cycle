@@ -20,16 +20,14 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/style.css">
 <style>
-.day{display:grid;gap:14px;max-width:860px}
-.day-item{display:grid;grid-template-columns:92px 1fr;gap:22px;align-items:start;
-  background:var(--card);border-radius:var(--radius-sm);padding:20px 24px;box-shadow:var(--shadow)}
-.day-item .t{font-size:13px;font-weight:700;color:var(--pink);letter-spacing:.04em;padding-top:2px}
-.day-item h4{font-size:17px}
-.day-item p{color:var(--sub);font-size:14.5px;margin-top:6px}
+.day{display:grid;gap:12px;max-width:920px}
+.day-item{display:grid;grid-template-columns:96px 1fr;gap:22px;align-items:start;
+  background:var(--ink-2);border-radius:var(--radius-sm);padding:20px 24px;border:1px solid #2A323B}
+.day-item .t{font-size:13px;font-weight:800;color:var(--pink);letter-spacing:.04em;padding-top:2px}
+.day-item h4{font-size:17px;font-weight:700;color:#fff}
+.day-item p{color:var(--ink-sub);font-size:14.5px;margin-top:6px}
 @media(max-width:620px){.day-item{grid-template-columns:1fr;gap:8px}}
-.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-.who .card h3{font-size:17px}
-.who .card p{font-size:14.5px}
+.who-photo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
 </style>
 </head>
 <body>
@@ -50,7 +48,12 @@
   </div>
 </nav>
 
-<header class="hero" style="padding-bottom:10px">
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="hero-media">
+    <img src="/images/day.jpg" alt="公路赛中的骑手" fetchpriority="high">
+  </div>
+  <div class="hero-scrim"></div>
   <div class="wrap">
     <div class="eyebrow">STA-100 Cycle</div>
     <h1>骑行行业从业者的<br><em>AI 工作台</em></h1>
@@ -60,40 +63,78 @@
     </p>
     <div class="cta">
       <a class="btn btn-pink btn-lg" href="https://store.stratronix.ai/products/sta-100-paa-standard">立即购买 $399</a>
-      <a class="btn btn-line btn-lg" href="mailto:sales@stratronix.ai?subject=STA-100%20Cycle%20%E6%89%B9%E9%87%8F%E4%BB%B7">5 台起批量 / 代理价</a>
+      <a class="btn btn-line-light btn-lg" href="mailto:sales@stratronix.ai?subject=STA-100%20Cycle%20%E6%89%B9%E9%87%8F%E4%BB%B7">5 台起批量 / 代理价</a>
     </div>
     <p class="hero-note">一次性硬件购买，无订阅 · 2 年硬件质保 · 全球发货</p>
   </div>
 </header>
 
-<section style="padding-top:34px">
+<div class="hero-stats">
+  <div class="wrap">
+    <div class="hero-stats-in">
+      <div><div class="v">8 核</div><div class="k">ARM Cortex 处理器</div></div>
+      <div><div class="v">4GB</div><div class="k">DDR4 内存 · 32GB 存储</div></div>
+      <div><div class="v">15W</div><div class="k">整机功耗 · 常年开着</div></div>
+      <div><div class="v">2 年</div><div class="k">硬件质保 · 终身软件更新</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 它给谁用 ================= -->
+<section>
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">它给谁用</div>
       <h2>一个人扛着整条业务链的那种人</h2>
+      <p>报价、订单、单据和客户关系都压在一个人身上的那些人 —— 通常是从深圳卖到欧洲。</p>
     </div>
-    <div class="who">
-      <div class="card">
-        <h3>品牌方 / 工厂</h3>
-        <p>自己谈客户、自己跟单、自己做报价表的老周们。资料、订单、账期、展会线索全在一个人手上。</p>
+    <div class="who-photo">
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="shot" style="border-radius:0;box-shadow:none;aspect-ratio:16/10">
+          <img src="/images/who-brand.jpg" alt="欧洲街头的城市自行车" loading="lazy">
+        </div>
+        <div style="padding:26px 28px 30px">
+          <span class="tag">品牌方 / 工厂</span>
+          <h3>自己谈客户、自己跟单</h3>
+          <p>自己谈客户、自己跟单、自己做报价表的老周们。资料、订单、账期、展会线索全在一个人手上。</p>
+        </div>
       </div>
-      <div class="card">
-        <h3>经销商 / 代理商</h3>
-        <p>手上几十个 SKU、几个国家的客户、每年几次展会。每次报价都要翻三个系统和一堆表格。</p>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="shot" style="border-radius:0;box-shadow:none;aspect-ratio:16/10">
+          <img src="/images/who-dealer.jpg" alt="车店里陈列的自行车" loading="lazy">
+        </div>
+        <div style="padding:26px 28px 30px">
+          <span class="tag">经销商 / 代理商</span>
+          <h3>几十个 SKU，几个国家的客户</h3>
+          <p>手上几十个 SKU、几个国家的客户、每年几次展会。每次报价都要翻三个系统和一堆表格。</p>
+        </div>
       </div>
-      <div class="card">
-        <h3>零件供应商</h3>
-        <p>变速、轮组、车架、避震。客户问交期、问认证、问 MOQ —— 你手上就有答案，只是散在邮件和微信里。</p>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="shot" style="border-radius:0;box-shadow:none;aspect-ratio:16/10">
+          <img src="/images/who-parts.jpg" alt="自行车传动系统零件特写" loading="lazy">
+        </div>
+        <div style="padding:26px 28px 30px">
+          <span class="tag">零件供应商</span>
+          <h3>变速、轮组、车架、避震</h3>
+          <p>客户问交期、问认证、问 MOQ —— 你手上就有答案，只是散在邮件和微信里。</p>
+        </div>
       </div>
-      <div class="card">
-        <h3>车店 / 零售门店</h3>
-        <p>整车配置、尺寸建议、保养记录、售后工单。忙的时候一天来几十个客人。</p>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div class="shot" style="border-radius:0;box-shadow:none;aspect-ratio:16/10">
+          <img src="/images/who-shop.jpg" alt="维修台上的自行车与师傅" loading="lazy">
+        </div>
+        <div style="padding:26px 28px 30px">
+          <span class="tag">车店 / 零售门店</span>
+          <h3>配置、尺寸建议、售后工单</h3>
+          <p>整车配置、尺寸建议、保养记录、售后工单。忙的时候一天来几十个客人。</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<!-- ================= 老周的一天 ================= -->
+<section class="dark">
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">老周的一天</div>
@@ -114,7 +155,7 @@
       <div class="day-item">
         <div class="t">09:00</div>
         <div><h4>想起一件事就问它</h4>
-          <p>"这个客户上次报的多少？" —— 它直接调你的客户记录回答你。不用切窗口，不用找人确认。</p></div>
+          <p>“这个客户上次报的多少？” —— 它直接调你的客户记录回答你。不用切窗口，不用找人确认。</p></div>
       </div>
       <div class="day-item">
         <div class="t">10:30</div>
@@ -129,7 +170,7 @@
       <div class="day-item">
         <div class="t">14:00</div>
         <div><h4>它在起草，你在判断</h4>
-          <p>按欧洲客户的语气和过往往来记录起草邮件，中英文一起来。你只做最后一遍确认。</p></div>
+          <p>按欧洲客户的语气和过往来记录起草邮件，中英文一起来。你只做最后一遍确认。</p></div>
       </div>
       <div class="day-item">
         <div class="t">16:00</div>
@@ -150,32 +191,28 @@
   </div>
 </section>
 
-<section>
+<!-- ================= 硬件 ================= -->
+<section class="prod">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">硬件</div>
-      <h2>STA-100 Workie</h2>
-      <p>预装 OpenClaw 智能体运行时。开机即用。</p>
-    </div>
-    <div class="product">
-      <div class="product-shot">
-        <img src="/images/sta100-3.jpg" alt="STA-100 Workie" loading="lazy">
+    <div class="prod-grid">
+      <div class="prod-shot">
+        <img src="/images/sta100-3.jpg" alt="STA-100 Workie 迷你电脑" loading="lazy">
       </div>
       <div>
-        <table class="spec">
-          <tr><th>处理器</th><td>8 核 ARM Cortex</td></tr>
-          <tr><th>内存</th><td>4GB DDR4</td></tr>
-          <tr><th>存储</th><td>32GB（microSD 可扩展至 512GB）</td></tr>
-          <tr><th>网络</th><td>千兆以太网 + WiFi 6</td></tr>
-          <tr><th>系统</th><td>预装 OpenClaw</td></tr>
-          <tr><th>功耗</th><td>约 15W</td></tr>
-          <tr><th>连接方式</th><td>WhatsApp · Telegram · 微信 · 飞书 · Slack · Discord · Teams</td></tr>
-          <tr><th>质保</th><td>2 年硬件质保，终身软件更新</td></tr>
-        </table>
-        <div class="price">
-          <span class="big">$399</span>
-          <span class="note">USD · 欧洲 €399 · 中国 ¥1,999</span>
-        </div>
+        <div class="eyebrow">硬件</div>
+        <h2>STA-100 Workie</h2>
+        <p class="lead">预装 OpenClaw 智能体运行时。开机即用。</p>
+        <dl class="specs">
+          <div class="row"><dt>处理器</dt><dd>8 核 ARM Cortex</dd></div>
+          <div class="row"><dt>内存</dt><dd>4GB DDR4</dd></div>
+          <div class="row"><dt>存储</dt><dd>32GB（microSD 可扩展至 512GB）</dd></div>
+          <div class="row"><dt>网络</dt><dd>千兆以太网 + WiFi 6</dd></div>
+          <div class="row"><dt>系统</dt><dd>预装 OpenClaw</dd></div>
+          <div class="row"><dt>功耗</dt><dd>约 15W</dd></div>
+          <div class="row"><dt>连接方式</dt><dd>WhatsApp · Telegram · 微信 · 飞书 · Slack · Discord · Teams</dd></div>
+          <div class="row"><dt>质保</dt><dd>2 年硬件质保，终身软件更新</dd></div>
+        </dl>
+        <div class="price">$399 <small>USD · 欧洲 €399 · 中国 ¥1,999</small></div>
         <p style="color:var(--sub);font-size:14px;margin-top:12px">
           一次性购买，无订阅。云端模型用量不含也不加价 —— 你带自己的 API Key，直接付给模型厂商。
         </p>
@@ -188,25 +225,39 @@
   </div>
 </section>
 
-<section style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<!-- ================= 全幅图片带 ================= -->
+<section class="band">
+  <img src="/images/trail.jpg" alt="山间公路与远处的骑手" loading="lazy">
+  <div class="wrap">
+    <div class="eyebrow">不是玩具</div>
+    <h2>判断还是你的，<br>但杂事不再占用你</h2>
+    <p>把二十年攒下来的经验讲清楚 —— 它要的是你的判断，不是你的编程能力。</p>
+    <div class="cta">
+      <a class="btn btn-white btn-lg" href="/cycle#faq">看常见问题</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 数据在哪 ================= -->
+<section class="dark">
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">数据在哪</div>
       <h2>你的底账，只在你的设备上</h2>
     </div>
-    <div class="facts">
-      <div class="fact">
-        <div class="k">本地</div>
+    <div class="grid g3">
+      <div class="card">
+        <span class="tag">本地</span>
         <h3>文件、记忆、知识库</h3>
         <p>客户记录、订单、报价单、合同、产品目录都在设备本地。智能体运行时也在本地，7×24 常驻。</p>
       </div>
-      <div class="fact">
-        <div class="k">云端</div>
+      <div class="card">
+        <span class="tag">云端</span>
         <h3>只有模型推理</h3>
         <p>推理走你自己的 API Key 和你自己选的模型厂商，费用由模型厂商直接收。我们不加价、不打包。</p>
       </div>
-      <div class="fact">
-        <div class="k">我们</div>
+      <div class="card">
+        <span class="tag">我们</span>
         <h3>不采集、不查看、不训练</h3>
         <p>STRATRONIX 不采集你的数据、不查看、不用于训练，也不做云端备份。</p>
       </div>
@@ -214,41 +265,46 @@
   </div>
 </section>
 
-<section>
+<!-- ================= CTA ================= -->
+<section class="cta-band">
   <div class="wrap">
-    <div class="cta-band">
-      <h2>先聊聊你一天里最烦的那两件事</h2>
-      <p>报价单、客户资料、订单单据 —— 哪一件最占你时间？我们按这个顺序把它配好给你。</p>
-      <div class="row">
-        <a class="btn btn-white btn-lg" href="mailto:sales@stratronix.ai?subject=STA-100%20Cycle%20%E5%92%A8%E8%AF%A2">联系销售</a>
-        <a class="btn btn-ghost btn-lg" href="https://store.stratronix.ai/products/sta-100-paa-standard">直接购买</a>
-      </div>
+    <h2>先聊聊你一天里最烦的那两件事</h2>
+    <p>报价单、客户资料、订单单据 —— 哪一件最占你时间？我们按这个顺序把它配好给你。</p>
+    <div class="cta">
+      <a class="btn btn-white btn-lg" href="mailto:sales@stratronix.ai?subject=STA-100%20Cycle%20%E5%92%A8%E8%AF%A2">联系销售</a>
+      <a class="btn btn-line-light btn-lg" href="https://store.stratronix.ai/products/sta-100-paa-standard">直接购买</a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div class="f-grid">
-      <div class="f-about">
-        <img src="/images/logo-pink.png" alt="STRATRONIX" style="height:24px">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="/images/logo-pink.png" alt="STRATRONIX">
         <p>STRATRONIX TECHNOLOGY (SHENZHEN) COMPANY, LIMITED —— 深圳的 AI 硬件公司，做 STA-100 个人 AI 办公助手。</p>
         <p style="margin-top:10px"><a href="mailto:info@stratronix.ai">info@stratronix.ai</a> · +86-755-23086689</p>
       </div>
-      <div><h4>产品</h4><ul>
-        <li><a href="/cycle">STA-100 Cycle</a></li>
-        <li><a href="/tools">AI 工具</a></li>
-        <li><a href="https://store.stratronix.ai/products/sta-100-paa-standard">官方商城</a></li></ul></div>
-      <div><h4>更多</h4><ul>
-        <li><a href="https://www.stratronix.ai/">主站</a></li>
-        <li><a href="https://community.stratronix.ai/">社区与支持</a></li>
-        <li><a href="https://www.stratronix.ai/en/openclaw">OpenClaw 运行时</a></li></ul></div>
-      <div><h4>支持</h4><ul>
-        <li><a href="mailto:sales@stratronix.ai">销售咨询</a></li>
-        <li><a href="mailto:info@stratronix.ai">售后与支持</a></li>
-        <li><a href="/en/cycle">English</a></li></ul></div>
+      <div class="foot-col">
+        <h5>产品</h5>
+        <a href="/cycle">STA-100 Cycle</a>
+        <a href="/tools">AI 工具</a>
+        <a href="https://store.stratronix.ai/products/sta-100-paa-standard">官方商城</a>
+      </div>
+      <div class="foot-col">
+        <h5>更多</h5>
+        <a href="https://www.stratronix.ai/">主站</a>
+        <a href="https://community.stratronix.ai/">社区与支持</a>
+        <a href="https://www.stratronix.ai/en/openclaw">OpenClaw 运行时</a>
+      </div>
+      <div class="foot-col">
+        <h5>支持</h5>
+        <a href="mailto:sales@stratronix.ai">销售咨询</a>
+        <a href="mailto:info@stratronix.ai">售后与支持</a>
+        <a href="/en/cycle">English</a>
+      </div>
     </div>
-    <div class="f-bottom">
+    <div class="foot-bottom">
       <span>© 2026 STRATRONIX. All rights reserved.</span>
       <span>模型推理在云端，使用你自己的 API Key，费用由模型厂商直接收取。数据留在设备本地。</span>
     </div>
