@@ -1,0 +1,173 @@
+/* ==========================================================================
+   STRATRONIX CYCLE — cycle.stratronix.ai
+   --------------------------------------------------------------------------
+   设计语言：与 STA-100 Cycle 宣传片一致 —— 苹果风浅色系 + STRATRONIX 粉红
+     底 #F5F5F7 / 卡纯白 / 字 #1D1D1F / 次级 #6E6E73 / 线 #E5E5EA
+     品牌粉红 #EC3A6E 只用于强调与 LOGO，不大面积铺底
+   ========================================================================== */
+
+:root{
+  --pink:#EC3A6E;
+  --pink-dark:#C81F52;
+  --pink-light:#F5789A;
+  --pink-soft:#FFF0F5;
+  --bg:#F5F5F7;
+  --card:#FFFFFF;
+  --ink:#1D1D1F;
+  --sub:#6E6E73;
+  --line:#E5E5EA;
+  --soft:#F2F2F5;
+  --green:#30A46C;
+  --blue:#0071E3;
+  --radius:20px;
+  --radius-sm:12px;
+  --shadow:0 2px 18px rgba(0,0,0,.06);
+  --shadow-lg:0 18px 60px rgba(0,0,0,.12);
+  --maxw:1120px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,
+    "PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  line-height:1.7;-webkit-font-smoothing:antialiased;
+}
+img,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* ---------- 导航 ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(245,245,247,.82);
+  backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:28px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.brand img{height:22px}
+.brand .zh{font-size:15px;color:var(--sub);font-weight:600}
+.nav-links{display:flex;gap:26px;margin-left:8px;font-size:14.5px;color:var(--ink);opacity:.85}
+.nav-links a:hover{opacity:1;color:var(--pink)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:16px}
+.lang-switch{font-size:13px;color:var(--sub);display:flex;gap:10px}
+.lang-switch a.active{color:var(--ink);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;
+  padding:9px 20px;font-size:14.5px;font-weight:600;transition:.18s;white-space:nowrap}
+.btn-pink{background:var(--pink);color:#fff}
+.btn-pink:hover{background:var(--pink-dark)}
+.btn-line{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn-line:hover{border-color:var(--ink)}
+.btn-lg{padding:14px 30px;font-size:16px}
+@media(max-width:900px){.nav-links{display:none}}
+
+/* ---------- Hero ---------- */
+.hero{padding:72px 0 44px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-180px 0 auto 0;height:620px;
+  background:radial-gradient(900px 420px at 50% 0,rgba(236,58,110,.13),transparent 70%);
+  pointer-events:none}
+.hero h1{font-size:clamp(34px,5.6vw,62px);line-height:1.12;letter-spacing:-.02em;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--pink)}
+.hero .lede{max-width:760px;margin:22px auto 0;font-size:clamp(16px,2vw,20px);color:var(--sub)}
+.hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.hero-note{margin-top:18px;font-size:13.5px;color:var(--sub)}
+.hero-video{margin-top:52px;border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow-lg);background:#000;position:relative}
+.hero-video video{width:100%;display:block}
+.hero-video .bar{position:absolute;inset:auto 0 0 0;padding:14px 20px;
+  background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;font-size:13.5px;
+  display:flex;justify-content:space-between;align-items:center}
+
+/* ---------- 通用区块 ---------- */
+section{padding:76px 0}
+.sec-head{text-align:center;max-width:760px;margin:0 auto 44px}
+.sec-head h2{font-size:clamp(26px,3.4vw,40px);letter-spacing:-.015em;line-height:1.2}
+.sec-head p{margin-top:14px;color:var(--sub);font-size:17px}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--pink);margin-bottom:12px}
+
+/* ---------- 能力带 ---------- */
+.strip{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;
+  background:var(--line);border-radius:var(--radius);overflow:hidden}
+.strip-item{background:var(--card);padding:26px 22px}
+.strip-item .ic{font-size:22px;margin-bottom:10px}
+.strip-item h3{font-size:15.5px;font-weight:650}
+.strip-item p{font-size:13.5px;color:var(--sub);margin-top:6px;line-height:1.6}
+
+/* ---------- 卡片网格 ---------- */
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card{background:var(--card);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow);
+  border:1px solid rgba(0,0,0,.04)}
+.card h3{font-size:19px;letter-spacing:-.01em}
+.card p{color:var(--sub);margin-top:10px;font-size:15px}
+.card .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;
+  color:var(--pink);background:var(--pink-soft);padding:4px 10px;border-radius:999px;margin-bottom:14px}
+.card ul{margin:14px 0 0 18px;color:var(--sub);font-size:14.5px}
+.card li{margin:5px 0}
+
+/* ---------- 产品块 ---------- */
+.product{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+@media(max-width:900px){.product{grid-template-columns:1fr;gap:30px}}
+.product-shot{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);background:var(--soft)}
+.spec{width:100%;border-collapse:collapse;margin-top:22px;font-size:14.5px}
+.spec th,.spec td{text-align:left;padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.spec th{width:38%;color:var(--sub);font-weight:500}
+.price{display:flex;align-items:baseline;gap:12px;margin-top:22px;flex-wrap:wrap}
+.price .big{font-size:38px;font-weight:700;letter-spacing:-.02em}
+.price .note{font-size:14px;color:var(--sub)}
+
+/* ---------- 口径三卡 ---------- */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.fact{background:var(--card);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.fact .k{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pink)}
+.fact h3{font-size:18px;margin:10px 0 8px}
+.fact p{color:var(--sub);font-size:14.5px}
+
+/* ---------- 演示 ---------- */
+.film{background:#0b0b0d;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg)}
+.film video{width:100%;display:block}
+
+/* ---------- CTA ---------- */
+.cta-band{background:linear-gradient(135deg,var(--pink) 0%,var(--pink-dark) 100%);
+  color:#fff;border-radius:var(--radius);padding:52px 46px;text-align:center;box-shadow:var(--shadow-lg)}
+.cta-band h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.01em}
+.cta-band p{margin:12px auto 26px;max-width:620px;opacity:.94;font-size:16.5px}
+.cta-band .btn-white{background:#fff;color:var(--pink-dark);font-weight:650}
+.cta-band .btn-white:hover{background:var(--pink-soft)}
+.cta-band .btn-ghost{background:rgba(255,255,255,.18);color:#fff}
+.cta-band .btn-ghost:hover{background:rgba(255,255,255,.28)}
+.cta-band .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ---------- 页脚 ---------- */
+footer{background:var(--card);border-top:1px solid var(--line);padding:52px 0 34px;margin-top:76px}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}
+@media(max-width:860px){.f-grid{grid-template-columns:1fr 1fr}}
+.f-grid h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);margin-bottom:14px}
+.f-grid li{list-style:none;font-size:14.5px;margin:8px 0;color:var(--ink);opacity:.85}
+.f-grid a:hover{color:var(--pink)}
+.f-about p{font-size:14px;color:var(--sub);margin-top:12px;max-width:320px}
+.f-bottom{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+
+/* ---------- 工具页 ---------- */
+.tool-list{display:grid;gap:18px}
+.tool{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;
+  background:var(--card);border-radius:var(--radius);padding:26px 28px;box-shadow:var(--shadow)}
+@media(max-width:720px){.tool{grid-template-columns:1fr;gap:12px}}
+.tool .ic{width:52px;height:52px;border-radius:14px;background:var(--pink-soft);
+  display:grid;place-items:center;font-size:24px}
+.tool h3{font-size:18px}
+.tool p{color:var(--sub);font-size:14.5px;margin-top:6px}
+.tool .meta{font-size:12.5px;color:var(--sub);margin-top:8px}
+.tool .status{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--pink);
+  background:var(--pink-soft);padding:5px 11px;border-radius:999px;white-space:nowrap}
+.tool .status.soon{color:var(--sub);background:var(--soft)}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;
+  color:var(--green);background:#E8F5EE;padding:3px 9px;border-radius:999px;margin-left:8px}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:780px;margin:0 auto}
+.faq details{background:var(--card);border-radius:var(--radius-sm);padding:18px 22px;margin-bottom:12px;box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;font-weight:600;font-size:16px}
+.faq details p{color:var(--sub);margin-top:12px;font-size:14.5px}

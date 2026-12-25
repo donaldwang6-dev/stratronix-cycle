@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Tools — Spec Converter · Bilingual Quotations · EU Duty | STRATRONIX CYCLE</title>
+<meta name="description" content="AI tools for the bicycle industry: a live wheel-diameter, gear-ratio and road-speed converter, plus a bilingual quotation builder, an EU duty and anti-dumping calculator, and an EPR packaging compliance checker.">
+<link rel="canonical" href="https://cycle.stratronix.ai/en/tools">
+<link rel="alternate" hreflang="zh-CN" href="https://cycle.stratronix.ai/tools">
+<link rel="alternate" hreflang="en" href="https://cycle.stratronix.ai/en/tools">
+<link rel="alternate" hreflang="x-default" href="https://cycle.stratronix.ai/tools">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="AI Tools — Spec Converter | STRATRONIX CYCLE">
+<meta property="og:description" content="Try the tools before you buy the machine.">
+<meta property="og:url" content="https://cycle.stratronix.ai/en/tools">
+<meta property="og:image" content="https://cycle.stratronix.ai/images/logo-pink.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-512.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+.tool-panel{background:var(--card);border-radius:var(--radius);padding:34px;box-shadow:var(--shadow)}
+.calc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.calc-tabs button{border:1px solid var(--line);background:var(--soft);border-radius:999px;
+  padding:8px 18px;font-size:14px;font-weight:600;cursor:pointer;color:var(--sub);transition:.15s}
+.calc-tabs button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:13px;color:var(--sub);font-weight:600}
+.field input,.field select{border:1px solid var(--line);border-radius:10px;padding:11px 13px;
+  font-size:15px;font-family:inherit;background:var(--card);color:var(--ink);width:100%}
+.field input:focus,.field select:focus{outline:2px solid var(--pink-soft);border-color:var(--pink)}
+.out{margin-top:24px;background:var(--pink-soft);border-radius:var(--radius-sm);padding:22px 26px}
+.out h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin-bottom:14px}
+.out-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+.out-item .v{font-size:25px;font-weight:700;letter-spacing:-.01em}
+.out-item .k{font-size:13px;color:var(--sub);margin-top:3px}
+.note-box{margin-top:18px;font-size:13.5px;color:var(--sub);background:var(--soft);
+  border-radius:10px;padding:14px 16px}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/en"><img src="/images/logo-pink.png" alt="STRATRONIX"><span class="zh">CYCLE</span></a>
+    <div class="nav-links">
+      <a href="/en/cycle">STA-100 Cycle</a>
+      <a href="/en/tools">AI Tools</a>
+      <a href="/en#film">See it working</a>
+      <a href="/en#faq">FAQ</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-switch"><a href="/en/tools" class="active">EN</a><a href="/tools" class="">中文</a></div>
+      <a class="btn btn-pink" href="mailto:sales@stratronix.ai?subject=STA-100%20Cycle%20enquiry">Request a quote</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" style="padding-bottom:20px">
+  <div class="wrap">
+    <div class="eyebrow">AI tools</div>
+    <h1>Try the tools <em>before you buy the machine</em></h1>
+    <p class="lede">
+      A lot of the working day in this industry is spent looking things up and doing arithmetic.
+      Start by handing those to a tool — nothing to install, no account, straight in the browser.
+    </p>
+  </div>
+</header>
+
+<section id="converter" style="padding-top:26px">
+  <div class="wrap">
+    <div class="tool-panel">
+      <div class="calc-tabs" id="tabs">
+        <button class="on" data-t="wheel">Wheel size &amp; diameter</button>
+        <button data-t="gear">Gear ratio &amp; speed</button>
+        <button data-t="unit">Units &amp; currency</button>
+      </div>
+
+      <div class="calc-pane" id="p-wheel">
+        <div class="calc-grid">
+          <div class="field">
+            <label>Wheel size</label>
+            <select id="w-size">
+              <option value="622">700C / 29&quot; (ISO 622)</option>
+              <option value="584">27.5&quot; / 650B (ISO 584)</option>
+              <option value="559">26&quot; (ISO 559)</option>
+              <option value="507">24&quot; (ISO 507)</option>
+              <option value="406">20&quot; (ISO 406)</option>
+              <option value="355">16&quot; (ISO 355)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Tire width (mm)</label>
+            <input id="w-tire" type="number" value="38" min="10" max="120" step="1">
+          </div>
+          <div class="field">
+            <label>Rim internal width (mm, optional)</label>
+            <input id="w-rim" type="number" value="21" min="15" max="40" step="0.5">
+          </div>
+        </div>
+        <div class="out">
+          <h4>Result</h4>
+          <div class="out-grid">
+            <div class="out-item"><div class="v" id="w-od">—</div><div class="k">Overall diameter with tire (mm)</div></div>
+            <div class="out-item"><div class="v" id="w-od-in">—</div><div class="k">Overall diameter (inches)</div></div>
+            <div class="out-item"><div class="v" id="w-rim-mm">—</div><div class="k">Rim diameter (mm)</div></div>
+            <div class="out-item"><div class="v" id="w-fit">—</div><div class="k">Common designation</div></div>
+          </div>
+        </div>
+        <div class="note-box">
+          Overall diameter = <b>rim diameter + 2 × tire width</b> (the usual industry approximation).
+          Example: 700×38C → 622 + 76 = 698 mm ≈ 27.5&quot;. This is the number you need for carton volume,
+          customs declarations, and telling a customer the real outside diameter.
+        </div>
+      </div>
+
+      <div class="calc-pane" id="p-gear" hidden>
+        <div class="calc-grid">
+          <div class="field">
+            <label>Chainring teeth</label>
+            <input id="g-chain" type="number" value="34" min="20" max="60" step="1">
+          </div>
+          <div class="field">
+            <label>Rear cog teeth</label>
+            <input id="g-cog" type="number" value="28" min="7" max="52" step="1">
+          </div>
+          <div class="field">
+            <label>Wheel overall diameter (mm)</label>
+            <input id="g-od" type="number" value="698" min="300" max="800" step="1">
+          </div>
+          <div class="field">
+            <label>Cadence (rpm)</label>
+            <input id="g-cad" type="number" value="85" min="40" max="140" step="1">
+          </div>
+        </div>
+        <div class="out">
+          <h4>Result</h4>
+          <div class="out-grid">
+            <div class="out-item"><div class="v" id="g-ratio">—</div><div class="k">Gear ratio</div></div>
+            <div class="out-item"><div class="v" id="g-speed">—</div><div class="k">Speed at this cadence (km/h)</div></div>
+            <div class="out-item"><div class="v" id="g-dev">—</div><div class="k">Distance per crank revolution (m)</div></div>
+            <div class="out-item"><div class="v" id="g-30">—</div><div class="k">Cadence needed for 30 km/h</div></div>
+          </div>
+        </div>
+        <div class="note-box">
+          Speed is calculated from the wheel circumference × gear ratio × cadence. These two numbers are what
+          you need to explain &quot;what are the speeds on this?&quot; and &quot;will it climb?&quot; to a European customer.
+        </div>
+      </div>
+
+      <div class="calc-pane" id="p-unit" hidden>
+        <div class="calc-grid">
+          <div class="field">
+            <label>Conversion</label>
+            <select id="u-what">
+              <option value="in2mm">Inch → millimetre</option>
+              <option value="mm2in">Millimetre → inch</option>
+              <option value="lb2kg">Pound → kilogram</option>
+              <option value="kg2lb">Kilogram → pound</option>
+              <option value="ft3m3">Cubic foot → cubic metre</option>
+              <option value="m3ft3">Cubic metre → cubic foot</option>
+              <option value="c2f">Celsius → Fahrenheit</option>
+              <option value="eur2usd">Euro → US dollar (enter your own rate)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Value</label>
+            <input id="u-val" type="number" value="1" step="any">
+          </div>
+          <div class="field">
+            <label>Rate (1 EUR = ? USD — currency row only)</label>
+            <input id="u-rate" type="number" value="1.08" min="0.1" max="20" step="0.0001">
+          </div>
+        </div>
+        <div class="out">
+          <h4>Result</h4>
+          <div class="out-grid">
+            <div class="out-item"><div class="v" id="u-out">—</div><div class="k" id="u-label">Result</div></div>
+          </div>
+        </div>
+        <div class="note-box">
+          Enter the day's mid-market rate yourself — we do not pull third-party quotes and we do not mark it up.
+          Carton dimensions, volume and gross weight for customs paperwork all run through here.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Roadmap</div>
+      <h2>What we build next</h2>
+      <p>Every tool starts from a real pain in this industry — not from what AI happens to be able to do.</p>
+    </div>
+    <div class="tool-list">
+      <div class="tool">
+        <div class="ic">📄</div>
+        <div>
+          <h3>Bilingual quotation builder<span class="badge">Next up</span></h3>
+          <p>Product list in, quotation out — in both languages, with lead times, Incoterms and the exchange rate applied.
+            It answers the moment a customer asks for a price on the spot.</p>
+          <div class="meta">Front end plus a model API; retail and wholesale templates first</div>
+        </div>
+        <span class="status">Coming next</span>
+      </div>
+      <div class="tool">
+        <div class="ic">🚢</div>
+        <div>
+          <h3>EU duty &amp; anti-dumping calculator</h3>
+          <p>Anti-dumping rates on complete bicycles and components, duty base, freight and clearance —
+            landed cost and a real pricing floor on one screen, instead of quoting from memory and
+            giving the margin away.</p>
+          <div class="meta">Needs a maintained rate table; a good first &quot;knowledge base&quot; sample for the workbench</div>
+        </div>
+        <span class="status">Coming next</span>
+      </div>
+      <div class="tool">
+        <div class="ic">📦</div>
+        <div>
+          <h3>Packaging &amp; EPR compliance checker</h3>
+          <p>German VerpackG LUCID, French EPR, EU battery rules — pick the country you are shipping into
+            and check whether registration, labelling and take-back are done. This is where European
+            trade usually gets stuck.</p>
+          <div class="meta">A rule library that has to track the regulations; a natural second &quot;skill pack&quot;</div>
+        </div>
+        <span class="status">Planned</span>
+      </div>
+      <div class="tool">
+        <div class="ic">🖊️</div>
+        <div>
+          <h3>Spec sheet → European retail copy</h3>
+          <p>Chinese parameter table in, copy out that a European retailer, trade-show catalogue or
+            marketplace listing can use directly — specs, units and compliance marks included.</p>
+          <div class="meta">Same capability line as the bilingual email drafting in STA-100 Cycle</div>
+        </div>
+        <span class="status">Planned</span>
+      </div>
+      <div class="tool">
+        <div class="ic">📰</div>
+        <div>
+          <h3>Industry headlines — public edition</h3>
+          <p>Ten bicycle-industry stories a day (drivetrain changes, agency moves, new stores, new product)
+            without buying any hardware. It is the way in for the industry, and a preview of what
+            STA-100 Cycle does.</p>
+          <div class="meta">Needs a reliable feed; once this works it is the natural front door to the workbench</div>
+        </div>
+        <span class="status">Planned</span>
+      </div>
+      <div class="tool">
+        <div class="ic">🧮</div>
+        <div>
+          <h3>BOM cost breakdown</h3>
+          <p>The build sheet taken apart: drivetrain, wheelset, frame, suspension — each line's share of
+            cost, its alternatives and its landed cost, so you can see exactly where the margin went.</p>
+          <div class="meta">Needs a real BOM sample; drivetrain and wheelset first</div>
+        </div>
+        <span class="status">Planned</span>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:38px">
+      <a class="btn btn-line btn-lg" href="mailto:sales@stratronix.ai?subject=Cycling%20industry%20AI%20tool%20proposal">Which tool do you do every single day? Tell us and we build that one first</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-about">
+        <img src="/images/logo-pink.png" alt="STRATRONIX" style="height:24px">
+        <p>STRATRONIX TECHNOLOGY (SHENZHEN) COMPANY, LIMITED — a Shenzhen AI hardware company building the STA-100 personal AI office assistant.</p>
+        <p style="margin-top:10px"><a href="mailto:info@stratronix.ai">info@stratronix.ai</a> · +86-755-23086689</p>
+      </div>
+      <div><h4>Product</h4><ul>
+        <li><a href="/en/cycle">STA-100 Cycle</a></li>
+        <li><a href="/en/tools">AI tools</a></li>
+        <li><a href="https://store.stratronix.ai/products/sta-100-paa-standard">Official store</a></li></ul></div>
+      <div><h4>More</h4><ul>
+        <li><a href="https://www.stratronix.ai/">Main site</a></li>
+        <li><a href="https://community.stratronix.ai/">Community &amp; support</a></li>
+        <li><a href="https://www.stratronix.ai/en/openclaw">The OpenClaw runtime</a></li></ul></div>
+      <div><h4>Support</h4><ul>
+        <li><a href="mailto:sales@stratronix.ai">Sales</a></li>
+        <li><a href="mailto:info@stratronix.ai">Support</a></li>
+        <li><a href="/tools">中文</a></li></ul></div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 STRATRONIX. All rights reserved.</span>
+      <span>Model inference runs in the cloud on your own API key, paid directly to your provider. Your data stays on the device.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tabs = document.getElementById('tabs');
+  tabs.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    Array.prototype.forEach.call(tabs.querySelectorAll('button'), function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    ['wheel','gear','unit'].forEach(function(k){
+      document.getElementById('p-'+k).hidden = (k !== b.dataset.t);
+    });
+  });
+
+  function num(id, def){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : def; }
+  function fmt(v, d){ return (Math.round(v * Math.pow(10,d)) / Math.pow(10,d)).toLocaleString('en-US',{maximumFractionDigits:d}); }
+
+  var fitName = {'622':'700C / 29"','584':'27.5" / 650B','559':'26"','507':'24"','406':'20"','355':'16"'};
+  function calcWheel(){
+    var iso = num('w-size', 622), tire = num('w-tire', 38), rim = num('w-rim', 21);
+    var od = iso + 2 * tire;
+    document.getElementById('w-od').textContent = fmt(od,0);
+    document.getElementById('w-od-in').textContent = fmt(od/25.4,2) + '"';
+    document.getElementById('w-rim-mm').textContent = iso + ' mm';
+    document.getElementById('w-fit').textContent = fitName[iso] || '—';
+  }
+  ['w-size','w-tire','w-rim'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', calcWheel);
+    document.getElementById(id).addEventListener('change', calcWheel);
+  });
+
+  function calcGear(){
+    var ch = num('g-chain',34), cog = num('g-cog',28), od = num('g-od',698), cad = num('g-cad',85);
+    var ratio = ch / cog;
+    var dev = Math.PI * od * ratio;
+    var speed = dev * cad * 60 / 1000000;
+    var cad30 = 30 * 1000000 / (dev * 60);
+    document.getElementById('g-ratio').textContent = fmt(ratio,2) + ' : 1';
+    document.getElementById('g-speed').textContent = fmt(speed,1);
+    document.getElementById('g-dev').textContent = fmt(dev/1000,2);
+    document.getElementById('g-30').textContent = fmt(cad30,0) + ' rpm';
+  }
+  ['g-chain','g-cog','g-od','g-cad'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', calcGear);
+  });
+
+  var units = {
+    in2mm:{f:function(v){return v*25.4;}, d:2, l:'Millimetres (mm)'},
+    mm2in:{f:function(v){return v/25.4;}, d:3, l:'Inches'},
+    lb2kg:{f:function(v){return v*0.45359237;}, d:3, l:'Kilograms (kg)'},
+    kg2lb:{f:function(v){return v/0.45359237;}, d:2, l:'Pounds (lb)'},
+    ft3m3:{f:function(v){return v*0.0283168466;}, d:4, l:'Cubic metres (m³)'},
+    m3ft3:{f:function(v){return v/0.0283168466;}, d:3, l:'Cubic feet (ft³)'},
+    c2f:{f:function(v){return v*9/5+32;}, d:1, l:'Fahrenheit (°F)'},
+    eur2usd:{f:function(v){return v*num('u-rate',1.08);}, d:4, l:'US dollars (USD)'}
+  };
+  function calcUnit(){
+    var k = document.getElementById('u-what').value, v = num('u-val',1);
+    var u = units[k];
+    document.getElementById('u-out').textContent = fmt(u.f(v), u.d);
+    document.getElementById('u-label').textContent = u.l;
+  }
+  ['u-what','u-val','u-rate'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', calcUnit);
+    document.getElementById(id).addEventListener('change', calcUnit);
+  });
+
+  calcWheel(); calcGear(); calcUnit();
+})();
+</script>
+
+</body>
+</html>

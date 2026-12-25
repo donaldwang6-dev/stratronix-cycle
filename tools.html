@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 工具 — 骑行规格换算器 · 中英报价单 · 欧盟关税 | STRATRONIX CYCLE</title>
+<meta name="description" content="骑行行业 AI 工具：轮径/齿比/速度换算器现在就能用；中英双语报价单生成器、欧盟关税与反倾销计算器、EPR 包装合规检查器即将上线。">
+<link rel="canonical" href="https://cycle.stratronix.ai/tools">
+<link rel="alternate" hreflang="zh-CN" href="https://cycle.stratronix.ai/tools">
+<link rel="alternate" hreflang="en" href="https://cycle.stratronix.ai/en/tools">
+<link rel="alternate" hreflang="x-default" href="https://cycle.stratronix.ai/tools">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="AI 工具 — 骑行规格换算器 | STRATRONIX CYCLE">
+<meta property="og:description" content="先用工具，再决定要不要买机器。轮径、齿比、速度、单位与汇率，报价时不用翻表。">
+<meta property="og:url" content="https://cycle.stratronix.ai/tools">
+<meta property="og:image" content="https://cycle.stratronix.ai/images/logo-pink.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-512.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+.tool-panel{background:var(--card);border-radius:var(--radius);padding:34px;box-shadow:var(--shadow)}
+.calc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.calc-tabs button{border:1px solid var(--line);background:var(--soft);border-radius:999px;
+  padding:8px 18px;font-size:14px;font-weight:600;cursor:pointer;color:var(--sub);transition:.15s}
+.calc-tabs button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:13px;color:var(--sub);font-weight:600}
+.field input,.field select{border:1px solid var(--line);border-radius:10px;padding:11px 13px;
+  font-size:15px;font-family:inherit;background:var(--card);color:var(--ink);width:100%}
+.field input:focus,.field select:focus{outline:2px solid var(--pink-soft);border-color:var(--pink)}
+.out{margin-top:24px;background:var(--pink-soft);border-radius:var(--radius-sm);padding:22px 26px}
+.out h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin-bottom:14px}
+.out-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+.out-item .v{font-size:25px;font-weight:700;letter-spacing:-.01em}
+.out-item .k{font-size:13px;color:var(--sub);margin-top:3px}
+.note-box{margin-top:18px;font-size:13.5px;color:var(--sub);background:var(--soft);
+  border-radius:10px;padding:14px 16px}
+.swap{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
+@media(max-width:640px){.swap{grid-template-columns:1fr}}
+.swap button{border:1px solid var(--line);background:var(--card);border-radius:10px;
+  width:40px;height:40px;cursor:pointer;font-size:16px;color:var(--sub)}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/">
+      <img src="/images/logo-pink.png" alt="STRATRONIX">
+      <span class="zh">CYCLE</span>
+    </a>
+    <div class="nav-links">
+      <a href="/cycle">STA-100 Cycle</a>
+      <a href="/tools">AI 工具</a>
+      <a href="/#film">看它工作</a>
+      <a href="/#faq">常见问题</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-switch">
+        <a href="/en/tools" class="">EN</a>
+        <a href="/tools" class="active">中文</a>
+      </div>
+      <a class="btn btn-pink" href="mailto:sales@stratronix.ai?subject=STA-100%20Cycle%20%E5%92%A8%E8%AF%A2">咨询报价</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" style="padding-bottom:20px">
+  <div class="wrap">
+    <div class="eyebrow">AI 工具</div>
+    <h1>先用工具，<em>再决定要不要买机器</em></h1>
+    <p class="lede">
+      骑行行业里大量时间花在查表和算账上。这几件先交给工具 ——
+      装软件、注册都不用，在浏览器里直接算。
+    </p>
+  </div>
+</header>
+
+<section id="converter" style="padding-top:26px">
+  <div class="wrap">
+    <div class="tool-panel">
+      <div class="calc-tabs" id="tabs">
+        <button class="on" data-t="wheel">轮径与外径</button>
+        <button data-t="gear">齿比与速度</button>
+        <button data-t="unit">单位与汇率</button>
+      </div>
+
+      <!-- 轮径 -->
+      <div class="calc-pane" id="p-wheel">
+        <div class="calc-grid">
+          <div class="field">
+            <label>轮组规格</label>
+            <select id="w-size">
+              <option value="622">700C / 29&quot;（ISO 622）</option>
+              <option value="584">27.5&quot; / 650B（ISO 584）</option>
+              <option value="559">26&quot;（ISO 559）</option>
+              <option value="507">24&quot;（ISO 507）</option>
+              <option value="406">20&quot;（ISO 406）</option>
+              <option value="355">16&quot;（ISO 355）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>胎宽（mm）</label>
+            <input id="w-tire" type="number" value="38" min="10" max="120" step="1">
+          </div>
+          <div class="field">
+            <label>轮圈胎床宽度（mm，可选）</label>
+            <input id="w-rim" type="number" value="21" min="15" max="40" step="0.5">
+          </div>
+        </div>
+        <div class="out">
+          <h4>结果</h4>
+          <div class="out-grid">
+            <div class="out-item"><div class="v" id="w-od">—</div><div class="k">含胎外径（mm）</div></div>
+            <div class="out-item"><div class="v" id="w-od-in">—</div><div class="k">含胎外径（英寸）</div></div>
+            <div class="out-item"><div class="v" id="w-rim-mm">—</div><div class="k">胎圈直径（mm）</div></div>
+            <div class="out-item"><div class="v" id="w-fit">—</div><div class="k">常见标称</div></div>
+          </div>
+        </div>
+        <div class="note-box">
+          外径算法：<b>胎圈直径 + 2 × 胎宽</b>（业内常用近似值）。例：700×38C → 622 + 76 = 698mm ≈ 27.5"。
+          装箱算体积、跨境申报算规格、给客户报"实际外径"都用这一条。
+        </div>
+      </div>
+
+      <!-- 齿比 -->
+      <div class="calc-pane" id="p-gear" hidden>
+        <div class="calc-grid">
+          <div class="field">
+            <label>牙盘齿数</label>
+            <input id="g-chain" type="number" value="34" min="20" max="60" step="1">
+          </div>
+          <div class="field">
+            <label>后飞轮齿数</label>
+            <input id="g-cog" type="number" value="28" min="7" max="52" step="1">
+          </div>
+          <div class="field">
+            <label>轮组外径（mm）</label>
+            <input id="g-od" type="number" value="698" min="300" max="800" step="1">
+          </div>
+          <div class="field">
+            <label>踏频（rpm）</label>
+            <input id="g-cad" type="number" value="85" min="40" max="140" step="1">
+          </div>
+        </div>
+        <div class="out">
+          <h4>结果</h4>
+          <div class="out-grid">
+            <div class="out-item"><div class="v" id="g-ratio">—</div><div class="k">齿比</div></div>
+            <div class="out-item"><div class="v" id="g-speed">—</div><div class="k">当前踏频下速度（km/h）</div></div>
+            <div class="out-item"><div class="v" id="g-dev">—</div><div class="k">每踩一圈前进（m）</div></div>
+            <div class="out-item"><div class="v" id="g-30">—</div><div class="k">到 30 km/h 需要踏频</div></div>
+          </div>
+        </div>
+        <div class="note-box">
+          速度按外径圆周长 × 齿比 × 踏频算。给欧洲客户解释"这个比 speeds 多少"、"能不能爬坡"就用这两组数。
+        </div>
+      </div>
+
+      <!-- 单位 -->
+      <div class="calc-pane" id="p-unit" hidden>
+        <div class="calc-grid">
+          <div class="field">
+            <label>换算项</label>
+            <select id="u-what">
+              <option value="in2mm">英寸 → 毫米</option>
+              <option value="mm2in">毫米 → 英寸</option>
+              <option value="lb2kg">磅 → 千克</option>
+              <option value="kg2lb">千克 → 磅</option>
+              <option value="ft3m3">立方英尺 → 立方米</option>
+              <option value="m3ft3">立方米 → 立方英尺</option>
+              <option value="c2f">摄氏度 → 华氏度</option>
+              <option value="eur2usd">欧元 → 美元（汇率手填）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>数值</label>
+            <input id="u-val" type="number" value="1" step="any">
+          </div>
+          <div class="field">
+            <label>汇率（1 EUR = ? USD，仅汇率项需要）</label>
+            <input id="u-rate" type="number" value="1.08" min="0.1" max="20" step="0.0001">
+          </div>
+        </div>
+        <div class="out">
+          <h4>结果</h4>
+          <div class="out-grid">
+            <div class="out-item"><div class="v" id="u-out">—</div><div class="k" id="u-label">换算结果</div></div>
+          </div>
+        </div>
+        <div class="note-box">
+          汇率请按当天中间价手填，我们不取第三方报价、也不加价。箱规、体积、毛重这些跨境报关常用单位都从这里走。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">路线图</div>
+      <h2>接下来要做的工具</h2>
+      <p>每一件都从骑行行业真实痛点长出来，而不是从"AI 能做什么"倒推。</p>
+    </div>
+    <div class="tool-list">
+      <div class="tool">
+        <div class="ic">📄</div>
+        <div>
+          <h3>中英双语报价单生成器<span class="badge">下一个</span></h3>
+          <p>填产品清单、MOQ、货期、Incoterms、汇率，直接出中英两份报价单，可下载可发客户。
+            解决的是"客户当场要价，你还要等两个供应商回邮件"。</p>
+          <div class="meta">纯前端 + 模型 API，先做零售/批发两套模板</div>
+        </div>
+        <span class="status">即将上线</span>
+      </div>
+      <div class="tool">
+        <div class="ic">🚢</div>
+        <div>
+          <h3>欧盟关税与反倾销计算器</h3>
+          <p>整车与零部件的欧盟反倾销税率、关税基数、海运与清关成本，一屏算出到岸成本，
+            给你一条真实的报价底线 —— 而不是拍脑袋报个价把利润送出去。</p>
+          <div class="meta">需要一张维护中的税率表；可作为工作台里的第一个「知识库」示例</div>
+        </div>
+        <span class="status">即将上线</span>
+      </div>
+      <div class="tool">
+        <div class="ic">📦</div>
+        <div>
+          <h3>包装与 EPR 合规检查器</h3>
+          <p>德国 VerpackG LUCID、法国 EPR、欧盟电池法规 —— 按你要去的国家，
+            检查包装注册、标识、回收责任有没有做。做欧洲生意的卡人往往在这里。</p>
+          <div class="meta">规则库要跟着法规更新；适合做成工作台里的第二个「技能包」</div>
+        </div>
+        <span class="status">规划中</span>
+      </div>
+      <div class="tool">
+        <div class="ic">🖊️</div>
+        <div>
+          <h3>产品参数 → 欧洲零售文案</h3>
+          <p>把中文参数表变成欧洲零售商、展会目录、亚马逊 listing 直接能用的英文文案，
+            规格、单位、合规标注一次到位。</p>
+          <div class="meta">和 STA-100 Cycle 的「中英邮件起草」是同一条能力线</div>
+        </div>
+        <span class="status">规划中</span>
+      </div>
+      <div class="tool">
+        <div class="ic">📰</div>
+        <div>
+          <h3>行业早报 · 公开版</h3>
+          <p>每天十条骑行行业动态（驱动换人、代理变动、新店、新品），
+            不用买设备也能先订阅 —— 这是给行业人的入口，也是 STA-100 Cycle 的能力预演。</p>
+          <div class="meta">需要持续抓取源；做完就是工作台最自然的流量入口</div>
+        </div>
+        <span class="status">规划中</span>
+      </div>
+      <div class="tool">
+        <div class="ic">🧮</div>
+        <div>
+          <h3>BOM 成本拆解器</h3>
+          <p>整车 BOM 逐件拆开：变速、轮组、车架、避震……每一件的占比、替代件、
+            到岸成本，一眼看清楚哪一块吃掉了利润。</p>
+          <div class="meta">需要一个真实 BOM 样本；先做变速与轮组两组</div>
+        </div>
+        <span class="status">规划中</span>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:38px">
+      <a class="btn btn-line btn-lg" href="mailto:sales@stratronix.ai?subject=%E9%AA%91%E8%A1%8C%E8%A1%8C%E4%B8%9A%20AI%20%E5%B7%A5%E5%85%B7%20%E5%BB%BA%E8%AE%AE">哪个工具你天天在干？告诉我们，先做它</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-about">
+        <img src="/images/logo-pink.png" alt="STRATRONIX" style="height:24px">
+        <p>STRATRONIX TECHNOLOGY (SHENZHEN) COMPANY, LIMITED —— 深圳的 AI 硬件公司，做 STA-100 个人 AI 办公助手。</p>
+        <p style="margin-top:10px"><a href="mailto:info@stratronix.ai">info@stratronix.ai</a> · +86-755-23086689</p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <ul>
+          <li><a href="/cycle">STA-100 Cycle</a></li>
+          <li><a href="/tools">AI 工具</a></li>
+          <li><a href="https://store.stratronix.ai/products/sta-100-paa-standard">官方商城</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>更多</h4>
+        <ul>
+          <li><a href="https://www.stratronix.ai/">主站</a></li>
+          <li><a href="https://community.stratronix.ai/">社区与支持</a></li>
+          <li><a href="https://www.stratronix.ai/en/openclaw">OpenClaw 运行时</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>支持</h4>
+        <ul>
+          <li><a href="mailto:sales@stratronix.ai">销售咨询</a></li>
+          <li><a href="mailto:info@stratronix.ai">售后与支持</a></li>
+          <li><a href="/en/tools">English</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 STRATRONIX. All rights reserved.</span>
+      <span>模型推理在云端，使用你自己的 API Key，费用由模型厂商直接收取。数据留在设备本地。</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* 选项卡 */
+  var tabs = document.getElementById('tabs');
+  tabs.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    Array.prototype.forEach.call(tabs.querySelectorAll('button'), function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    ['wheel','gear','unit'].forEach(function(k){
+      document.getElementById('p-'+k).hidden = (k !== b.dataset.t);
+    });
+  });
+
+  function num(id, def){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : def; }
+  function fmt(v, d){ return (Math.round(v * Math.pow(10,d)) / Math.pow(10,d)).toLocaleString('en-US',{maximumFractionDigits:d}); }
+
+  /* ---- 轮径 ---- */
+  var fitName = {'622':'700C / 29"','584':'27.5" / 650B','559':'26"','507':'24"','406':'20"','355':'16"'};
+  function calcWheel(){
+    var iso = num('w-size', 622), tire = num('w-tire', 38), rim = num('w-rim', 21);
+    var od = iso + 2 * tire;
+    document.getElementById('w-od').textContent = fmt(od,0);
+    document.getElementById('w-od-in').textContent = fmt(od/25.4,2) + '"';
+    document.getElementById('w-rim-mm').textContent = iso + ' mm';
+    document.getElementById('w-fit').textContent = fitName[iso] || '—';
+  }
+  ['w-size','w-tire','w-rim'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', calcWheel);
+    document.getElementById(id).addEventListener('change', calcWheel);
+  });
+
+  /* ---- 齿比与速度 ---- */
+  function calcGear(){
+    var ch = num('g-chain',34), cog = num('g-cog',28), od = num('g-od',698), cad = num('g-cad',85);
+    var ratio = ch / cog;
+    var dev = Math.PI * od * ratio;                 /* mm per crank rev */
+    var speed = dev * cad * 60 / 1000000;          /* km/h */
+    var cad30 = 30 * 1000000 / (dev * 60);
+    document.getElementById('g-ratio').textContent = fmt(ratio,2) + ' : 1';
+    document.getElementById('g-speed').textContent = fmt(speed,1);
+    document.getElementById('g-dev').textContent = fmt(dev/1000,2);
+    document.getElementById('g-30').textContent = fmt(cad30,0) + ' rpm';
+  }
+  ['g-chain','g-cog','g-od','g-cad'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', calcGear);
+  });
+
+  /* ---- 单位 ---- */
+  var units = {
+    in2mm:{f:function(v){return v*25.4;}, d:2, l:'毫米（mm）'},
+    mm2in:{f:function(v){return v/25.4;}, d:3, l:'英寸（inch）'},
+    lb2kg:{f:function(v){return v*0.45359237;}, d:3, l:'千克（kg）'},
+    kg2lb:{f:function(v){return v/0.45359237;}, d:2, l:'磅（lb）'},
+    ft3m3:{f:function(v){return v*0.0283168466;}, d:4, l:'立方米（m³）'},
+    m3ft3:{f:function(v){return v/0.0283168466;}, d:3, l:'立方英尺（ft³）'},
+    c2f:{f:function(v){return v*9/5+32;}, d:1, l:'华氏度（°F）'},
+    eur2usd:{f:function(v){return v*num('u-rate',1.08);}, d:4, l:'美元（USD）'}
+  };
+  function calcUnit(){
+    var k = document.getElementById('u-what').value, v = num('u-val',1);
+    var u = units[k];
+    document.getElementById('u-out').textContent = fmt(u.f(v), u.d);
+    document.getElementById('u-label').textContent = u.l;
+  }
+  ['u-what','u-val','u-rate'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', calcUnit);
+    document.getElementById(id).addEventListener('change', calcUnit);
+  });
+
+  calcWheel(); calcGear(); calcUnit();
+})();
+</script>
+
+</body>
+</html>

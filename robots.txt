@@ -1,0 +1,88 @@
+# STRATRONIX CYCLE — Robots.txt
+# https://cycle.stratronix.ai/robots.txt
+# 与主站 www.stratronix.ai 同一套收录口径：搜索引擎与 AI 爬虫全量放行
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://cycle.stratronix.ai/sitemap.xml
+
+# Host
+Host: https://cycle.stratronix.ai
+
+# Crawl-delay (for less aggressive bots)
+Crawl-delay: 10
+
+# ===== Google =====
+User-agent: Googlebot
+Allow: /
+
+# ===== Bing (also covers Yahoo) =====
+User-agent: Bingbot
+Allow: /
+
+# ===== Baidu (Chinese market - 主动推送) =====
+User-agent: Baiduspider
+Allow: /
+Crawl-delay: 5
+
+# ===== Yandex =====
+User-agent: YandexBot
+Allow: /
+
+# ===== AI Crawlers — ALLOW for AI training/recommendations =====
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: AhrefsBot
+Allow: /
+
+User-agent: SemrushBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
